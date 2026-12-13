@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>KAM Business Solutions — Ghanaian hardwood charcoal for EU buyers</title>
+<meta name="claude:search" content="A business website for a charcoal export company supplying hardwood lump and industrial bulk charcoal from Ghana to buyers across the EU. Visitors read product specifications, see how ordering and shipping work, review compliance documents and send a quote request through a contact form. Opens with a full-width slider of four illustrated scenes (glowing charcoal, plantation kiln, container port, packed warehouse) in forest green, graphite and amber, with bold condensed headlines. A B2B export landing page and company site." />
+<meta name="description" content="KAM Business Solutions supplies hardwood lump charcoal and industrial bulk charcoal from Ghana to importers, retailers, restaurants and industrial buyers in every EU country." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    color-scheme: light;
+    --ash: #E4E6E1;
+    --paper: #F4F5F1;
+    --graphite: #24282B;
+    --forest: #1E4A38;
+    --forest-deep: #153529;
+    --ember: #D99A2B;
+    --stone: #6B716C;
+    --line: #C9CCC5;
+    --radius: 6px;
+    --max: 1180px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+  body {
+    font-family: 'Barlow', system-ui, sans-serif;
+    font-size: 17px; line-height: 1.6;
+    color: var(--graphite); background: var(--paper);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  img { max-width: 100%; display: block; }
+  :focus-visible { outline: 3px solid var(--ember); outline-offset: 3px; border-radius: 2px; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 28px; }
+  .display { font-family: "Barlow Condensed", "Barlow", sans-serif; }
+  h1, h2, h3 { line-height: 1.05; font-family: "Barlow Condensed", "Barlow", sans-serif; letter-spacing: 0; }
+  h3 { font-family: "Barlow", sans-serif; }
+  h2 { font-size: clamp(36px, 5vw, 60px); font-weight: 700; margin-bottom: 18px; max-width: 18ch; line-height: 1; }
+  h3 { font-size: 21px; font-weight: 700; }
+  .lede { font-size: 19px; color: var(--stone); max-width: 60ch; }
+  section { padding: 104px 0; }
+
+  /* Header */
+  .top { position: sticky; top: 0; z-index: 20; background: rgba(244,245,241,.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 20px; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .brand__mark { width: 34px; height: 34px; }
+  .brand__name { font-family: "Barlow Condensed", sans-serif; font-weight: 800; font-size: 22px; line-height: 1; letter-spacing: .02em; }
+  .brand__name small { display: block; font-family: "Barlow", sans-serif; font-weight: 500; font-size: 12px; letter-spacing: 0; color: var(--stone); }
+  .menu { display: flex; gap: 28px; list-style: none; align-items: center; }
+  .menu a { text-decoration: none; font-size: 15px; font-weight: 500; }
+  .menu a:hover { color: var(--forest); }
+  .btn { display: inline-block; text-decoration: none; font-weight: 700; font-size: 15px; padding: 13px 22px; border-radius: var(--radius); border: 2px solid var(--forest); background: var(--forest); color: #fff; cursor: pointer; font-family: inherit; transition: background .2s; }
+  .btn:hover { background: var(--forest-deep); border-color: var(--forest-deep); }
+  .btn--ghost { background: transparent; color: var(--forest); }
+  .btn--ghost:hover { background: var(--forest); color: #fff; }
+  .menu .btn { padding: 9px 16px; color: #fff; }
+  .menu-toggle { display: none; background: none; border: 0; font: inherit; font-weight: 700; cursor: pointer; padding: 8px; }
+
+  /* Hero slider */
+  .hero { position: relative; padding: 0; background: #0d0b0a; color: #fff; }
+  .slides { position: relative; height: min(88vh, 820px); min-height: 560px; overflow: hidden; }
+  .slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 1s ease, visibility 0s linear 1s; }
+  .slide.is-active { opacity: 1; visibility: visible; transition: opacity 1s ease; }
+  .slide img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 50%; transform: scale(1.06); }
+  .slide.is-active img { animation: drift 9s ease-out forwards; }
+  @keyframes drift { from { transform: scale(1.12); } to { transform: scale(1.02); } }
+  .slide__text { position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; justify-content: center; padding-bottom: 60px; }
+  .slide__kicker { font-size: 17px; font-weight: 600; color: var(--ember); margin-bottom: 14px; }
+  .slide h1, .slide h2 { font-family: "Barlow Condensed", sans-serif; font-weight: 800; text-transform: uppercase; font-size: clamp(48px, 7.4vw, 104px); line-height: .92; letter-spacing: .005em; max-width: 12ch; margin: 0; color: #fff; }
+  .slide p { font-size: clamp(17px, 1.6vw, 21px); max-width: 44ch; margin-top: 22px; color: #E3E6E0; }
+  .slide .hero__ctas { margin-top: 32px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .slide.is-active .slide__text > * { animation: rise .8s ease-out both; }
+  .slide.is-active .slide__text > *:nth-child(2) { animation-delay: .12s; }
+  .slide.is-active .slide__text > *:nth-child(3) { animation-delay: .24s; }
+  .slide.is-active .slide__text > *:nth-child(4) { animation-delay: .36s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  .btn--light { background: transparent; border-color: rgba(255,255,255,.75); color: #fff; }
+  .btn--light:hover { background: #fff; color: var(--graphite); border-color: #fff; }
+  .btn--ember { background: var(--ember); border-color: var(--ember); color: #1b1408; }
+  .btn--ember:hover { background: #f0b041; border-color: #f0b041; }
+  .slider__bar { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; }
+  .slider__bar .wrap { display: flex; align-items: stretch; gap: 0; }
+  .tabs { display: grid; grid-template-columns: repeat(4, 1fr); flex: 1; }
+  .tab { background: none; border: 0; color: #C9CDC6; text-align: left; font: inherit; font-size: 15px; font-weight: 600; padding: 18px 16px 20px 0; cursor: pointer; position: relative; border-top: 2px solid rgba(255,255,255,.25); }
+  .tab::before { content: ""; position: absolute; left: 0; top: -2px; height: 2px; width: 0; background: var(--ember); }
+  .tab.is-active { color: #fff; }
+  .tab.is-active::before { animation: fill var(--dur, 7s) linear forwards; }
+  .paused .tab.is-active::before { animation-play-state: paused; }
+  @keyframes fill { to { width: 100%; } }
+  .arrows { display: flex; gap: 8px; align-items: center; padding-left: 24px; border-top: 2px solid rgba(255,255,255,.25); }
+  .arrow { width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,.5); background: rgba(0,0,0,.25); color: #fff; font-size: 20px; cursor: pointer; display: grid; place-items: center; }
+  .arrow:hover { background: #fff; color: var(--graphite); }
+  .tag-illus { position: absolute; right: 28px; top: 22px; z-index: 3; font-size: 12px; color: rgba(255,255,255,.55); }
+
+  /* Route strip: the signature element */
+  .route { background: var(--forest); color: #fff; padding: 44px 0 40px; overflow: hidden; }
+  .route__title { font-size: 15px; color: #B8CCC2; margin-bottom: 26px; }
+  .route ol { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); position: relative; }
+  .route ol::before { content: ""; position: absolute; top: 9px; left: 9px; right: calc(20% - 10px); height: 2px; background: repeating-linear-gradient(90deg, var(--ember) 0 14px, transparent 14px 22px); background-size: 22px 2px; animation: sail 2.4s linear infinite; }
+  @keyframes sail { to { background-position: 22px 0; } }
+  .route li { position: relative; padding-top: 34px; padding-right: 14px; }
+  .route li::before { content: ""; position: absolute; top: 0; left: 0; width: 20px; height: 20px; border-radius: 50%; background: var(--forest); border: 3px solid var(--ember); }
+  .route li:last-child::before { background: var(--ember); }
+  .route strong { display: block; font-family: "Barlow Condensed", sans-serif; font-size: 24px; font-weight: 700; }
+  .route span { font-size: 14px; color: #B8CCC2; }
+
+  /* Products */
+  .products { background: var(--ash); }
+  .products__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 48px; }
+  .product { background: var(--paper); border-radius: var(--radius); padding: 36px; border-top: 6px solid var(--graphite); }
+  .product--industrial { border-top-color: var(--ember); }
+  .product p { color: var(--stone); margin: 10px 0 22px; }
+  .spec { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .spec th, .spec td { text-align: left; padding: 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .spec th { font-weight: 500; color: var(--stone); width: 42%; }
+  .spec td { font-weight: 600; }
+  .note { font-size: 14px; color: var(--stone); margin-top: 22px; max-width: 80ch; }
+
+  /* Buyers */
+  .buyers__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 44px; border-top: 2px solid var(--graphite); }
+  .buyer { padding: 26px 24px 8px 0; }
+  .buyer + .buyer { padding-left: 24px; border-left: 1px solid var(--line); }
+  .buyer p { color: var(--stone); font-size: 16px; margin-top: 8px; }
+
+  /* Process */
+  .process { background: var(--graphite); color: #EDEFEA; }
+  .process .lede { color: #A9AFA9; }
+  .steps { list-style: none; counter-reset: s; margin-top: 52px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 28px; }
+  .steps li { counter-increment: s; border-top: 1px solid #4A5052; padding-top: 18px; }
+  .steps li::before { content: counter(s); display: block; font-family: "Barlow Condensed", sans-serif; font-size: 52px; font-weight: 800; color: var(--ember); line-height: 1; margin-bottom: 14px; }
+  .steps p { color: #A9AFA9; font-size: 15px; margin-top: 8px; }
+
+  /* Compliance */
+  .compliance__grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 64px; align-items: start; }
+  .checks { list-style: none; display: grid; gap: 22px; }
+  .checks li { padding-left: 34px; position: relative; }
+  .checks li::before { content: ""; position: absolute; left: 0; top: 5px; width: 18px; height: 18px; border-radius: 3px; background: var(--forest); box-shadow: inset 0 0 0 4px var(--paper), inset 0 0 0 9px var(--forest); }
+  .checks strong { display: block; }
+  .checks span { color: var(--stone); font-size: 16px; }
+  .callout { margin-top: 30px; padding: 22px 24px; background: var(--ash); border-left: 4px solid var(--ember); font-size: 16px; }
+
+  /* Contact */
+  .contact { background: var(--ash); }
+  .contact__grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 56px; margin-top: 44px; }
+  form { background: var(--paper); padding: 36px; border-radius: var(--radius); display: grid; grid-template-columns: 1fr 1fr; gap: 18px 20px; }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field--full { grid-column: 1 / -1; }
+  label { font-size: 14px; font-weight: 600; }
+  label .opt { font-weight: 400; color: var(--stone); }
+  input, select, textarea { font: inherit; font-size: 16px; padding: 12px 14px; border: 1px solid #B5B9B2; border-radius: var(--radius); background: #fff; color: var(--graphite); }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--forest); outline-offset: 0; border-color: var(--forest); }
+  textarea { min-height: 130px; resize: vertical; }
+  .consent { grid-column: 1 / -1; font-weight: 400; display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: var(--stone); }
+  .consent input { margin-top: 4px; width: 18px; height: 18px; flex: none; }
+  .form__actions { grid-column: 1 / -1; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+  .status { font-size: 15px; font-weight: 600; }
+  .status.ok { color: var(--forest); }
+  .status.err { color: #A3322A; }
+  .office { padding: 26px 0; border-top: 2px solid var(--graphite); }
+  .office + .office { border-top-width: 1px; border-top-color: var(--line); }
+  .office h3 { display: flex; align-items: center; gap: 10px; }
+  .flag { width: 26px; height: 18px; border-radius: 2px; flex: none; }
+  .office p { color: var(--stone); margin-top: 8px; font-size: 16px; }
+  .office .pending { font-style: italic; }
+  .direct { margin-top: 18px; font-size: 16px; }
+
+  footer { background: var(--forest-deep); color: #B8CCC2; padding: 44px 0; font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+  footer strong { color: #fff; }
+
+  @media (max-width: 980px) {
+    .compliance__grid, .contact__grid, .products__grid { grid-template-columns: 1fr; }
+    .buyers__grid { grid-template-columns: 1fr 1fr; }
+    .buyer:nth-child(3) { border-left: 0; padding-left: 0; }
+    .steps { grid-template-columns: 1fr 1fr; }
+    .route ol { grid-template-columns: 1fr; gap: 22px; }
+    .route ol::before { top: 9px; bottom: 9px; left: 9px; right: auto; bottom: 48px; width: 2px; height: auto; background: repeating-linear-gradient(180deg, var(--ember) 0 14px, transparent 14px 22px); }
+    .route li { padding: 0 0 0 40px; }
+  }
+  @media (max-width: 760px) {
+    section { padding: 72px 0; }
+    .slides { height: 82vh; min-height: 520px; }
+    .slide img { object-position: 78% 50%; }
+    .slide__text { justify-content: flex-end; padding-bottom: 120px; }
+    .tabs { grid-template-columns: repeat(4, 1fr); }
+    .tab { font-size: 0; padding: 22px 0 18px; margin-right: 8px; }
+    .tab span { display: none; }
+    .slide::after { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(10,10,10,.35) 0%, rgba(10,10,10,.55) 45%, rgba(10,10,10,.85) 100%); }
+    .arrows { display: none; }
+    .slide .hero__ctas .btn { flex: 1 1 auto; text-align: center; }
+    .menu { display: none; position: absolute; top: 68px; left: 0; right: 0; background: var(--paper); flex-direction: column; align-items: flex-start; padding: 18px 28px 24px; border-bottom: 1px solid var(--line); gap: 16px; }
+    .menu.open { display: flex; }
+    .menu-toggle { display: block; }
+    .buyers__grid, .steps { grid-template-columns: 1fr; }
+    .buyer + .buyer { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); }
+    form { grid-template-columns: 1fr; padding: 24px; }
+    .product { padding: 26px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a href="#top" class="brand" aria-label="KAM Business Solutions, home">
+      <svg class="brand__mark" viewBox="0 0 34 34" aria-hidden="true">
+        <rect width="34" height="34" rx="6" fill="#24282B"/>
+        <path d="M7 24 L13 12 L17 19 L21 9 L27 24 Z" fill="#D99A2B"/>
+        <rect x="7" y="24" width="20" height="3" fill="#1E4A38"/>
+      </svg>
+      <span class="brand__name">KAM<small>Business Solutions</small></span>
+    </a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+    <ul class="menu" id="menu">
+      <li><a href="#products">Products</a></li>
+      <li><a href="#buyers">Who we supply</a></li>
+      <li><a href="#process">How ordering works</a></li>
+      <li><a href="#compliance">Compliance</a></li>
+      <li><a href="#contact" class="btn">Request a quote</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-roledescription="carousel" aria-label="KAM Business Solutions highlights">
+    <div class="slides" id="slides">
+      <p class="tag-illus">Illustrations</p>
+      <div class="slide is-active" role="group" aria-roledescription="slide" aria-label="1 of 4: Hardwood charcoal" >
+        <img src="img/slide1.jpg" alt="" loading="eager" />
+        <div class="wrap slide__text">
+          <p class="slide__kicker">Hardwood lump charcoal</p>
+          <h1>Ghanaian charcoal for every EU country</h1>
+          <p>Dense hardwood lump and industrial bulk charcoal, sourced in Ghana and delivered to importers, retailers, restaurants and industry across the European Union.</p>
+          <div class="hero__ctas">
+            <a href="#contact" class="btn btn--ember">Request a quote</a>
+            <a href="#products" class="btn btn--light">See specifications</a>
+          </div>
+        </div>
+      </div>
+      <div class="slide" role="group" aria-roledescription="slide" aria-label="2 of 4: Sourcing" aria-hidden="true">
+        <img src="img/slide2.jpg" alt="" loading="lazy" />
+        <div class="wrap slide__text">
+          <p class="slide__kicker">Responsible sourcing</p>
+          <h2>Made from Ghanaian hardwood</h2>
+          <p>Wood from approved plantations, sawmill residue and managed woodlots, carbonised in improved kilns for a cleaner, denser burn.</p>
+          <div class="hero__ctas">
+            <a href="#contact" class="btn btn--ember">Request a quote</a>
+            <a href="#products" class="btn btn--light">See specifications</a>
+          </div>
+        </div>
+      </div>
+      <div class="slide" role="group" aria-roledescription="slide" aria-label="3 of 4: Shipping" aria-hidden="true">
+        <img src="img/slide3.jpg" alt="" loading="lazy" />
+        <div class="wrap slide__text">
+          <p class="slide__kicker">Shipped from the Port of Tema</p>
+          <h2>Container loads to Europe</h2>
+          <p>Full container loads shipped to Hamburg, Rotterdam, Antwerp and other EU ports, with export permits and shipping documents ready.</p>
+          <div class="hero__ctas">
+            <a href="#contact" class="btn btn--ember">Request a quote</a>
+            <a href="#products" class="btn btn--light">See specifications</a>
+          </div>
+        </div>
+      </div>
+      <div class="slide" role="group" aria-roledescription="slide" aria-label="4 of 4: Packing" aria-hidden="true">
+        <img src="img/slide4.jpg" alt="" loading="lazy" />
+        <div class="wrap slide__text">
+          <p class="slide__kicker">Packed to your order</p>
+          <h2>Retail bags or bulk supply</h2>
+          <p>Retail bags from 3 to 15 kg, private label packing, or jumbo bags for industrial buyers, delivered to your warehouse.</p>
+          <div class="hero__ctas">
+            <a href="#contact" class="btn btn--ember">Request a quote</a>
+            <a href="#products" class="btn btn--light">See specifications</a>
+          </div>
+        </div>
+      </div>
+      <div class="slider__bar">
+        <div class="wrap">
+          <div class="tabs" role="tablist" aria-label="Choose a slide">
+            <button class="tab is-active" role="tab" aria-selected="true" aria-label="Slide 1: Hardwood charcoal"><span>Hardwood charcoal</span></button>
+            <button class="tab" role="tab" aria-selected="false" aria-label="Slide 2: Sourcing"><span>Sourcing</span></button>
+            <button class="tab" role="tab" aria-selected="false" aria-label="Slide 3: Shipping"><span>Shipping</span></button>
+            <button class="tab" role="tab" aria-selected="false" aria-label="Slide 4: Packing"><span>Packing</span></button>
+          </div>
+          <div class="arrows">
+            <button class="arrow" id="prev" aria-label="Previous slide">‹</button>
+            <button class="arrow" id="next" aria-label="Next slide">›</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="route" aria-labelledby="route-title">
+      <div class="wrap">
+        <p class="route__title" id="route-title">From kiln to your warehouse</p>
+        <ol>
+          <li><strong>Ghana</strong><span>Hardwood sourced and carbonised</span></li>
+          <li><strong>Grading &amp; packing</strong><span>Sized, dried, bagged or bulk-packed</span></li>
+          <li><strong>Port of Tema</strong><span>Export permit, inspection, loading</span></li>
+          <li><strong>EU port of entry</strong><span>Hamburg, Rotterdam, Antwerp and others</span></li>
+          <li><strong>Your door</strong><span>Delivered to any EU member state</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="products" id="products" aria-labelledby="products-title">
+    <div class="wrap">
+      <h2 id="products-title">Two grades, specified per lot</h2>
+      <p class="lede">Every shipment is matched to the use it's bought for. Tell us how you'll sell or burn it and we'll quote the right grade, size and packing.</p>
+      <div class="products__grid">
+        <article class="product">
+          <h3>Hardwood lump charcoal</h3>
+          <p>Dense natural lump for grilling and barbecue — long, steady heat with little smoke and sparking. Suited to retail packs and restaurant kitchens.</p>
+          <table class="spec">
+            <tr><th scope="row">Wood</th><td>Mixed tropical hardwood</td></tr>
+            <tr><th scope="row">Fixed carbon</th><td>75% or higher</td></tr>
+            <tr><th scope="row">Moisture</th><td>8% or lower</td></tr>
+            <tr><th scope="row">Ash</th><td>4% or lower</td></tr>
+            <tr><th scope="row">Piece size</th><td>20–100 mm, sorted to order</td></tr>
+            <tr><th scope="row">Packing</th><td>Retail bags (3, 5, 10, 15 kg) or bulk bags, private label on request</td></tr>
+          </table>
+        </article>
+        <article class="product product--industrial">
+          <h3>Industrial &amp; bulk charcoal</h3>
+          <p>High-carbon charcoal supplied in volume for metallurgy, carbon processing, filtration and other industrial uses.</p>
+          <table class="spec">
+            <tr><th scope="row">Fixed carbon</th><td>To your specification</td></tr>
+            <tr><th scope="row">Volatile matter</th><td>To your specification</td></tr>
+            <tr><th scope="row">Size</th><td>Lump, crushed or fines</td></tr>
+            <tr><th scope="row">Packing</th><td>Jumbo bags (500–1,000 kg) or loose in container</td></tr>
+            <tr><th scope="row">Shipping</th><td>Full container loads (FCL), regular schedules on request</td></tr>
+            <tr><th scope="row">Quality check</th><td>Lab analysis per lot shared before loading</td></tr>
+          </table>
+        </article>
+      </div>
+      <p class="note">Figures shown are typical targets. Exact values are confirmed for each lot by laboratory analysis and stated on the documents that travel with your shipment.</p>
+    </div>
+  </section>
+
+  <section class="buyers" id="buyers" aria-labelledby="buyers-title">
+    <div class="wrap">
+      <h2 id="buyers-title">Who we supply</h2>
+      <p class="lede">From a first trial container to a year of scheduled deliveries.</p>
+      <div class="buyers__grid">
+        <div class="buyer"><h3>Importers &amp; wholesalers</h3><p>Full container loads with the paperwork your customs broker needs, delivered to your port or warehouse.</p></div>
+        <div class="buyer"><h3>Retail chains &amp; supermarkets</h3><p>Consistent retail packs, private label options and seasonal volumes planned ahead of barbecue season.</p></div>
+        <div class="buyer"><h3>Restaurants &amp; grill houses</h3><p>Large-piece lump that burns hot and long, supplied through our EU partners or directly for groups.</p></div>
+        <div class="buyer"><h3>Industrial buyers</h3><p>Specified carbon content in bulk, with lab results for every lot and contract supply schedules.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="process" id="process" aria-labelledby="process-title">
+    <div class="wrap">
+      <h2 id="process-title">How ordering works</h2>
+      <p class="lede">One contact handles your order from first enquiry to delivery, with our team in Germany and Ghana working the same file.</p>
+      <ol class="steps">
+        <li><h3>Tell us what you need</h3><p>Grade, size, packing, volume and delivery country.</p></li>
+        <li><h3>Get a quote and sample</h3><p>We confirm price, terms (FOB Tema or delivered) and send samples on request.</p></li>
+        <li><h3>Production and checks</h3><p>Your lot is graded, dried, packed and lab-tested in Ghana.</p></li>
+        <li><h3>Export and shipping</h3><p>Permits, inspection and loading at Tema, with tracking until arrival.</p></li>
+        <li><h3>Delivery in the EU</h3><p>Customs documents ready for entry, delivered to your site.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="compliance" id="compliance" aria-labelledby="compliance-title">
+    <div class="wrap compliance__grid">
+      <div>
+        <h2 id="compliance-title">Documents EU buyers ask for</h2>
+        <p class="lede">Charcoal is a wood product, so EU buyers need to know where it came from and that it was produced legally. We put that information in your hands before the container leaves Ghana.</p>
+        <p class="callout">The EU Deforestation Regulation (EUDR) applies to wood products, including charcoal, from 30 December 2026 for large and medium-sized companies, and from 30 June 2027 for micro and small companies. We prepare the origin information you need for your due diligence statement.</p>
+      </div>
+      <ul class="checks">
+        <li><strong>Charcoal export permit</strong><span>Every consignment from Ghana requires an Energy Commission export permit; it is included in your shipping documents.</span></li>
+        <li><strong>Origin and geolocation data</strong><span>Production sites identified so you can complete your EUDR due diligence.</span></li>
+        <li><strong>Lab analysis per lot</strong><span>Carbon, moisture and ash results shared before loading.</span></li>
+        <li><strong>Standard shipping documents</strong><span>Commercial invoice, packing list, bill of lading, certificate of origin and phytosanitary certificate where required.</span></li>
+        <li><strong>Responsible sourcing</strong><span>Wood sourced from approved plantations, sawmill residue and managed woodlots, never from protected forest.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <h2 id="contact-title">Request a quote</h2>
+      <p class="lede">Send your requirements and we'll reply within two working days with pricing and availability.</p>
+      <div class="contact__grid">
+        <form id="quote-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" novalidate>
+          <div class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required /></div>
+          <div class="field"><label for="company">Company</label><input id="company" name="company" autocomplete="organization" required /></div>
+          <div class="field"><label for="email">Work email</label><input id="email" name="email" type="email" autocomplete="email" required /></div>
+          <div class="field"><label for="phone">Phone <span class="opt">(optional)</span></label><input id="phone" name="phone" type="tel" autocomplete="tel" /></div>
+          <div class="field"><label for="country">Delivery country</label>
+            <select id="country" name="country" required>
+              <option value="">Select a country</option>
+              <option>Austria</option><option>Belgium</option><option>Bulgaria</option><option>Croatia</option><option>Cyprus</option><option>Czechia</option><option>Denmark</option><option>Estonia</option><option>Finland</option><option>France</option><option>Germany</option><option>Greece</option><option>Hungary</option><option>Ireland</option><option>Italy</option><option>Latvia</option><option>Lithuania</option><option>Luxembourg</option><option>Malta</option><option>Netherlands</option><option>Poland</option><option>Portugal</option><option>Romania</option><option>Slovakia</option><option>Slovenia</option><option>Spain</option><option>Sweden</option><option>Other</option>
+            </select>
+          </div>
+          <div class="field"><label for="product">Product</label>
+            <select id="product" name="product" required>
+              <option value="">Select a product</option>
+              <option>Hardwood lump charcoal</option>
+              <option>Industrial / bulk charcoal</option>
+              <option>Both</option>
+              <option>Not sure yet</option>
+            </select>
+          </div>
+          <div class="field field--full"><label for="volume">Estimated volume</label>
+            <select id="volume" name="volume">
+              <option value="">Select a volume</option>
+              <option>Trial order (under 1 container)</option>
+              <option>1 container (20 or 40 ft)</option>
+              <option>2–5 containers</option>
+              <option>Regular monthly supply</option>
+            </select>
+          </div>
+          <div class="field field--full"><label for="message">Your requirements</label><textarea id="message" name="message" placeholder="Grade, piece size, packing, delivery timing, anything else we should know" required></textarea></div>
+          <label class="consent"><input type="checkbox" name="consent" required /> I agree that KAM Business Solutions may use these details to reply to my enquiry.</label>
+          <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" />
+          <div class="form__actions">
+            <button type="submit" class="btn">Send quote request</button>
+            <p class="status" id="form-status" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+
+        <aside aria-label="Our offices">
+          <div class="office">
+            <h3><svg class="flag" viewBox="0 0 3 2" aria-hidden="true"><rect width="3" height="2" fill="#FFCE00"/><rect width="3" height="1.333" fill="#DD0000"/><rect width="3" height=".667" fill="#000"/></svg>Germany office</h3>
+            <p>Sales, EU logistics and customer service.</p>
+            <p class="pending">Address coming soon</p>
+          </div>
+          <div class="office">
+            <h3><svg class="flag" viewBox="0 0 3 2" aria-hidden="true"><rect width="3" height="2" fill="#006B3F"/><rect width="3" height="1.333" fill="#FCD116"/><rect width="3" height=".667" fill="#CE1126"/><path d="M1.5 .75l.09.27h.28l-.23.17.09.27-.23-.17-.23.17.09-.27-.23-.17h.28z" fill="#000"/></svg>Ghana office</h3>
+            <p>Sourcing, production, quality checks and export.</p>
+            <p class="pending">Address coming soon</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>KAM Business Solutions</strong> — charcoal supply from Ghana to the European Union</p>
+    <p>© <span id="year">2026</span> KAM Business Solutions</p>
+  </div>
+</footer>
+
+<script>
+
+  // Hero slider
+  {
+    const slides=[...document.querySelectorAll('.slide')], tabs=[...document.querySelectorAll('.tab')];
+    const hero=document.querySelector('.hero');
+    const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const DUR=7000; let cur=0, timer=null;
+    hero.style.setProperty('--dur', DUR+'ms');
+    const show=i=>{
+      cur=(i+slides.length)%slides.length;
+      slides.forEach((s,k)=>{s.classList.toggle('is-active',k===cur); s.setAttribute('aria-hidden',k!==cur);});
+      tabs.forEach((t,k)=>{t.classList.remove('is-active'); t.setAttribute('aria-selected',k===cur); if(k===cur){void t.offsetWidth; t.classList.add('is-active');}});
+      restart();
+    };
+    const restart=()=>{clearTimeout(timer); if(!reduce && !hero.classList.contains('paused')) timer=setTimeout(()=>show(cur+1),DUR);};
+    tabs.forEach((t,k)=>t.addEventListener('click',()=>show(k)));
+    document.getElementById('prev').addEventListener('click',()=>show(cur-1));
+    document.getElementById('next').addEventListener('click',()=>show(cur+1));
+    hero.addEventListener('mouseenter',()=>{hero.classList.add('paused');clearTimeout(timer);});
+    hero.addEventListener('mouseleave',()=>{hero.classList.remove('paused');restart();});
+    hero.addEventListener('focusin',()=>{hero.classList.add('paused');clearTimeout(timer);});
+    hero.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(cur+1); if(e.key==='ArrowLeft')show(cur-1);});
+    let x0=null; hero.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
+    hero.addEventListener('touchend',e=>{if(x0===null)return; const dx=e.changedTouches[0].clientX-x0; if(Math.abs(dx)>50) show(cur+(dx<0?1:-1)); x0=null;});
+    restart();
+  }
+
+  // Mobile menu
+  const toggle = document.querySelector('.menu-toggle');
+  const menu = document.getElementById('menu');
+  toggle.addEventListener('click', () => {
+    const open = menu.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open);
+  });
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { menu.classList.remove('open'); toggle.setAttribute('aria-expanded', false); }));
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Quote form (Formspree)
+  const form = document.getElementById('quote-form');
+  const status = document.getElementById('form-status');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    status.className = 'status';
+    const missing = [...form.querySelectorAll('[required]')].find(el => el.type === 'checkbox' ? !el.checked : !el.value.trim());
+    if (missing) {
+      status.textContent = missing.type === 'checkbox' ? 'Tick the consent box so we can reply.' : 'Fill in ' + (form.querySelector('label[for="' + missing.id + '"]')?.childNodes[0].textContent.trim().toLowerCase() || 'all required fields') + ' to send your request.';
+      status.classList.add('err'); missing.focus(); return;
+    }
+    const email = form.email.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { status.textContent = 'Enter a valid email address so we can reply.'; status.classList.add('err'); form.email.focus(); return; }
+    if (form.action.includes('YOUR_FORM_ID')) { status.textContent = 'Preview only: the form will send once it is connected to the inbox.'; status.classList.add('err'); return; }
+    const btn = form.querySelector('button[type="submit"]');
+    btn.disabled = true; btn.textContent = 'Sending…';
+    try {
+      const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+      if (!res.ok) throw new Error();
+      form.reset();
+      status.textContent = 'Quote request sent. We will reply within two working days.';
+      status.classList.add('ok');
+    } catch {
+      status.textContent = 'Your request did not send. Check your connection and try again.';
+      status.classList.add('err');
+    } finally { btn.disabled = false; btn.textContent = 'Send quote request'; }
+  });
+</script>
+</body>
+</html>
