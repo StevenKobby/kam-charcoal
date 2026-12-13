@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>KAM Business Solutions — Cashew and charcoal from Ghana to the world</title>
-<meta name="claude:search" content="A business website for KAM Business Solutions, an exporter of raw cashew nuts, cashew kernels and hardwood charcoal from Ghana to buyers worldwide. Visitors browse an eight-slide illustrated hero (four cashew scenes, four charcoal scenes), read product specifications, see how ordering works and the export documents supplied, and send a quote request. Forest green, graphite and cashew amber with bold condensed type and a K monogram built from a charcoal bar and a cashew." />
+<meta name="claude:search" content="A business website for KAM Business Solutions, an exporter of raw cashew nuts, cashew kernels and hardwood charcoal from Ghana to buyers worldwide. Visitors browse an eight-slide photo hero (four cashew photos, four charcoal and shipping photos), read product specifications, see how ordering works and the export documents supplied, and send a quote request. Forest green, graphite and cashew amber with bold condensed type and a K monogram built from a charcoal bar and a cashew." />
 <meta name="description" content="KAM Business Solutions supplies raw cashew nuts, cashew kernels, hardwood lump charcoal and industrial charcoal from Ghana to importers, processors, retailers and industry worldwide. Offices in Ghana and Germany." />
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20120%20120%22%3E%0A%20%20%3Cpolygon%20points%3D%2216%2C14%2040%2C10%2044%2C58%2040%2C108%2018%2C110%2012%2C62%22%20fill%3D%22%2324282B%22/%3E%0A%20%20%3Cpolygon%20points%3D%2216%2C14%2040%2C10%2030%2C36%22%20fill%3D%22%234B5257%22/%3E%0A%20%20%3Cpolygon%20points%3D%2216%2C14%2030%2C36%2012%2C62%22%20fill%3D%22%23353B40%22/%3E%0A%20%20%3Cpolygon%20points%3D%2240%2C10%2044%2C58%2030%2C36%22%20fill%3D%22%232F3438%22/%3E%0A%20%20%3Cpolygon%20points%3D%2230%2C36%2044%2C58%2012%2C62%22%20fill%3D%22%233E454A%22/%3E%0A%20%20%3Cpolygon%20points%3D%2212%2C62%2044%2C58%2028%2C86%22%20fill%3D%22%232A2F33%22/%3E%0A%20%20%3Cpolygon%20points%3D%2244%2C58%2040%2C108%2028%2C86%22%20fill%3D%22%231C1F22%22/%3E%0A%20%20%3Cpolygon%20points%3D%2212%2C62%2028%2C86%2018%2C110%22%20fill%3D%22%2330363B%22/%3E%0A%20%20%3Cpolygon%20points%3D%2228%2C86%2040%2C108%2018%2C110%22%20fill%3D%22%2322262A%22/%3E%0A%20%20%3Cpolyline%20points%3D%2240%2C10%2044%2C58%2040%2C108%22%20fill%3D%22none%22%20stroke%3D%22%23F0A436%22%20stroke-width%3D%222.2%22%20stroke-linejoin%3D%22round%22/%3E%0A%20%20%3Cpath%20d%3D%22M97%2C22%20Q34%2C60%2097%2C98%22%20fill%3D%22none%22%20stroke%3D%22%23E8B04A%22%20stroke-width%3D%2225%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%3Cpath%20d%3D%22M90%2C31%20Q50%2C60%2090%2C89%22%20fill%3D%22none%22%20stroke%3D%22%23C98E2A%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.8%22/%3E%0A%20%20%3Cpath%20d%3D%22M98%2C18%20Q70%2C30%2062%2C42%22%20fill%3D%22none%22%20stroke%3D%22%23F6D58E%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.55%22/%3E%0A%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -67,7 +67,8 @@
   .slides { position: relative; height: min(88vh, 820px); min-height: 560px; overflow: hidden; }
   .slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 1s ease, visibility 0s linear 1s; }
   .slide.is-active { opacity: 1; visibility: visible; transition: opacity 1s ease; }
-  .slide img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 50%; transform: scale(1.06); }
+  .slide img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; transform: scale(1.06); }
+  .slide::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(10,12,10,.88) 0%, rgba(10,12,10,.62) 38%, rgba(10,12,10,.15) 70%, rgba(10,12,10,0) 100%); }
   .slide.is-active img { animation: drift 9s ease-out forwards; }
   @keyframes drift { from { transform: scale(1.12); } to { transform: scale(1.02); } }
   .slide__text { position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; justify-content: center; padding-bottom: 130px; }
@@ -196,7 +197,6 @@
   @media (max-width: 760px) {
     section { padding: 72px 0; }
     .slides { height: 82vh; min-height: 520px; }
-    .slide img { object-position: 78% 50%; }
     .slide__text { justify-content: flex-end; padding-bottom: 120px; }
     .tabs { column-gap: 6px; }
     .tabs__group { font-size: 15px; }
@@ -251,9 +251,9 @@
 <main id="top">
   <section class="hero" aria-roledescription="carousel" aria-label="KAM Business Solutions highlights">
     <div class="slides" id="slides">
-      <p class="tag-illus">Illustrations</p>
+      <p class="tag-illus">Photos: Pexels</p>
       <div class="slide is-active" role="group" aria-roledescription="slide" aria-label="1 of 8: Cashew, Orchard">
-        <img src="img/cashew1.jpg" alt="" loading="eager" />
+        <img src="https://images.pexels.com/photos/10615960/pexels-photo-10615960.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1920&amp;h=1080&amp;fit=crop" alt="Ripe red cashew apple with its nut hanging from a tree branch" loading="eager" onerror="this.onerror=null;this.src='img/cashew1.jpg'" />
         <div class="wrap slide__text">
           <p class="slide__kicker">Exporters to buyers worldwide</p>
           <h1>Cashew &amp; charcoal from Ghana</h1>
@@ -264,24 +264,24 @@
           </div>
         </div>
       </div>
-      <div class="slide" role="group" aria-roledescription="slide" aria-label="2 of 8: Cashew, Raw nuts" aria-hidden="true">
-        <img src="img/cashew2.jpg" alt="" loading="lazy" />
+      <div class="slide" role="group" aria-roledescription="slide" aria-label="2 of 8: Cashew, Grown in Ghana" aria-hidden="true">
+        <img src="https://images.pexels.com/photos/16032283/pexels-photo-16032283.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1920&amp;h=1080&amp;fit=crop" alt="Cashew apple with its nut on a tree in Sampa, Bono Region, Ghana" loading="lazy" onerror="this.onerror=null;this.src='img/cashew2.jpg'" />
         <div class="wrap slide__text">
-          <p class="slide__kicker">Raw cashew nuts</p>
-          <h2>Sun-dried and graded at origin</h2>
-          <p>Raw cashew nuts dried to export moisture and checked for kernel outturn, nut count and defects before bagging.</p>
+          <p class="slide__kicker">Ghana's cashew belt</p>
+          <h2>Grown in Ghana</h2>
+          <p>Ghana's cashew comes mainly from the Bono, Bono East and Ahafo regions, and is known for its high kernel outturn.</p>
           <div class="hero__ctas">
             <a href="#contact" class="btn btn--ember">Request a quote</a>
             <a href="#products" class="btn btn--light">See our products</a>
           </div>
         </div>
       </div>
-      <div class="slide" role="group" aria-roledescription="slide" aria-label="3 of 8: Cashew, Bagged RCN" aria-hidden="true">
-        <img src="img/cashew3.jpg" alt="" loading="lazy" />
+      <div class="slide" role="group" aria-roledescription="slide" aria-label="3 of 8: Cashew, Harvest" aria-hidden="true">
+        <img src="https://images.pexels.com/photos/30878379/pexels-photo-30878379.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1920&amp;h=1080&amp;fit=crop" alt="Freshly harvested cashew apples with nuts on a woven mat" loading="lazy" onerror="this.onerror=null;this.src='img/cashew3.jpg'" />
         <div class="wrap slide__text">
-          <p class="slide__kicker">Bagged for export</p>
-          <h2>Jute bags, full container loads</h2>
-          <p>Raw cashew nuts packed in jute bags and shipped from Tema or Takoradi, with the export permit and shipping documents ready.</p>
+          <p class="slide__kicker">Raw cashew nuts</p>
+          <h2>Harvested, dried and graded</h2>
+          <p>Nuts separated from the apple, sun-dried to export moisture and checked for outturn, nut count and defects before bagging.</p>
           <div class="hero__ctas">
             <a href="#contact" class="btn btn--ember">Request a quote</a>
             <a href="#products" class="btn btn--light">See our products</a>
@@ -289,7 +289,7 @@
         </div>
       </div>
       <div class="slide" role="group" aria-roledescription="slide" aria-label="4 of 8: Cashew, Kernels" aria-hidden="true">
-        <img src="img/cashew4.jpg" alt="" loading="lazy" />
+        <img src="https://images.pexels.com/photos/9811624/pexels-photo-9811624.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1920&amp;h=1080&amp;fit=crop" alt="Close-up of a heap of cashew kernels" loading="lazy" onerror="this.onerror=null;this.src='img/cashew4.jpg'" />
         <div class="wrap slide__text">
           <p class="slide__kicker">Cashew kernels</p>
           <h2>Graded white kernels</h2>
@@ -301,7 +301,7 @@
         </div>
       </div>
       <div class="slide" role="group" aria-roledescription="slide" aria-label="5 of 8: Charcoal, Lump charcoal" aria-hidden="true">
-        <img src="img/charcoal1.jpg" alt="" loading="lazy" />
+        <img src="https://images.pexels.com/photos/35963583/pexels-photo-35963583.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1920&amp;h=1080&amp;fit=crop" alt="Glowing charcoal in an outdoor grill" loading="lazy" onerror="this.onerror=null;this.src='img/charcoal1.jpg'" />
         <div class="wrap slide__text">
           <p class="slide__kicker">Hardwood lump charcoal</p>
           <h2>Dense charcoal that burns long and hot</h2>
@@ -312,12 +312,12 @@
           </div>
         </div>
       </div>
-      <div class="slide" role="group" aria-roledescription="slide" aria-label="6 of 8: Charcoal, Sourcing" aria-hidden="true">
-        <img src="img/charcoal2.jpg" alt="" loading="lazy" />
+      <div class="slide" role="group" aria-roledescription="slide" aria-label="6 of 8: Charcoal, Hardwood" aria-hidden="true">
+        <img src="https://images.pexels.com/photos/1309072/pexels-photo-1309072.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1920&amp;h=1080&amp;fit=crop" alt="Charcoal glowing in a barbecue grill" loading="lazy" onerror="this.onerror=null;this.src='img/charcoal2.jpg'" />
         <div class="wrap slide__text">
-          <p class="slide__kicker">Responsible sourcing</p>
-          <h2>Made from Ghanaian hardwood</h2>
-          <p>Wood from approved plantations, sawmill residue and managed woodlots, carbonised for a cleaner, denser burn.</p>
+          <p class="slide__kicker">Made from Ghanaian hardwood</p>
+          <h2>Clean, steady heat</h2>
+          <p>Wood from approved plantations, sawmill residue and managed woodlots, carbonised for a cleaner, denser burn with little smoke.</p>
           <div class="hero__ctas">
             <a href="#contact" class="btn btn--ember">Request a quote</a>
             <a href="#products" class="btn btn--light">See our products</a>
@@ -325,9 +325,9 @@
         </div>
       </div>
       <div class="slide" role="group" aria-roledescription="slide" aria-label="7 of 8: Charcoal, Shipping" aria-hidden="true">
-        <img src="img/charcoal3.jpg" alt="" loading="lazy" />
+        <img src="https://images.pexels.com/photos/3057960/pexels-photo-3057960.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1920&amp;h=1080&amp;fit=crop" alt="Seaport with stacked shipping containers and cranes at sunset" loading="lazy" onerror="this.onerror=null;this.src='img/charcoal3.jpg'" />
         <div class="wrap slide__text">
-          <p class="slide__kicker">Shipped from the Port of Tema</p>
+          <p class="slide__kicker">Loaded at Tema or Takoradi</p>
           <h2>Container loads worldwide</h2>
           <p>Full container loads to Europe, the Middle East, Asia and beyond, with export permits and shipping documents ready.</p>
           <div class="hero__ctas">
@@ -336,12 +336,12 @@
           </div>
         </div>
       </div>
-      <div class="slide" role="group" aria-roledescription="slide" aria-label="8 of 8: Charcoal, Packing" aria-hidden="true">
-        <img src="img/charcoal4.jpg" alt="" loading="lazy" />
+      <div class="slide" role="group" aria-roledescription="slide" aria-label="8 of 8: Charcoal, Delivery" aria-hidden="true">
+        <img src="https://images.pexels.com/photos/799091/pexels-photo-799091.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1920&amp;h=1080&amp;fit=crop" alt="Cargo ships and cranes at a port at sunset" loading="lazy" onerror="this.onerror=null;this.src='img/charcoal4.jpg'" />
         <div class="wrap slide__text">
-          <p class="slide__kicker">Packed to your order</p>
+          <p class="slide__kicker">Delivered to your port</p>
           <h2>Retail bags or bulk supply</h2>
-          <p>Retail bags from 3 to 15 kg, private label packing, or jumbo bags for industrial buyers.</p>
+          <p>Retail charcoal bags from 3 to 15 kg, private label packing, jumbo bags for industry, and cashew in jute bags or vacuum packs.</p>
           <div class="hero__ctas">
             <a href="#contact" class="btn btn--ember">Request a quote</a>
             <a href="#products" class="btn btn--light">See our products</a>
@@ -354,13 +354,13 @@
           <p class="tabs__group" style="grid-column:1/5">Cashew</p>
           <p class="tabs__group" style="grid-column:5/9">Charcoal</p>
           <button class="tab is-active" role="tab" aria-selected="true" aria-label="Slide 1: Cashew, Orchard" style="grid-row:2"><span>Orchard</span></button>
-          <button class="tab" role="tab" aria-selected="false" aria-label="Slide 2: Cashew, Raw nuts" style="grid-row:2"><span>Raw nuts</span></button>
-          <button class="tab" role="tab" aria-selected="false" aria-label="Slide 3: Cashew, Bagged RCN" style="grid-row:2"><span>Bagged RCN</span></button>
+          <button class="tab" role="tab" aria-selected="false" aria-label="Slide 2: Cashew, Grown in Ghana" style="grid-row:2"><span>Grown in Ghana</span></button>
+          <button class="tab" role="tab" aria-selected="false" aria-label="Slide 3: Cashew, Harvest" style="grid-row:2"><span>Harvest</span></button>
           <button class="tab" role="tab" aria-selected="false" aria-label="Slide 4: Cashew, Kernels" style="grid-row:2"><span>Kernels</span></button>
           <button class="tab" role="tab" aria-selected="false" aria-label="Slide 5: Charcoal, Lump charcoal" style="grid-row:2"><span>Lump charcoal</span></button>
-          <button class="tab" role="tab" aria-selected="false" aria-label="Slide 6: Charcoal, Sourcing" style="grid-row:2"><span>Sourcing</span></button>
+          <button class="tab" role="tab" aria-selected="false" aria-label="Slide 6: Charcoal, Hardwood" style="grid-row:2"><span>Hardwood</span></button>
           <button class="tab" role="tab" aria-selected="false" aria-label="Slide 7: Charcoal, Shipping" style="grid-row:2"><span>Shipping</span></button>
-          <button class="tab" role="tab" aria-selected="false" aria-label="Slide 8: Charcoal, Packing" style="grid-row:2"><span>Packing</span></button>
+          <button class="tab" role="tab" aria-selected="false" aria-label="Slide 8: Charcoal, Delivery" style="grid-row:2"><span>Delivery</span></button>
         </div>
         <div class="arrows">
             <button class="arrow" id="prev" aria-label="Previous slide">‹</button>
