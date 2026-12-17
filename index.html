@@ -169,6 +169,13 @@
   .status { font-size: 15px; font-weight: 600; }
   .status.ok { color: var(--forest); }
   .status.err { color: #A3322A; }
+  .thanks { display: flex; gap: 16px; align-items: flex-start; background: var(--forest); color: #fff; border-left: 6px solid var(--ember); border-radius: var(--radius); padding: 20px 22px; margin: 24px 0 8px; box-shadow: 0 8px 24px rgba(21,53,41,.18); }
+  .thanks[hidden] { display: none; }
+  .thanks__icon { flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--ember); color: #1b1408; display: grid; place-items: center; font-weight: 800; font-size: 20px; }
+  .thanks h3 { margin: 0 0 4px; font-size: 20px; color: #fff; }
+  .thanks p { margin: 0; color: rgba(255,255,255,.88); }
+  .thanks__close { margin-left: auto; background: none; border: 0; color: #fff; font-size: 24px; line-height: 1; cursor: pointer; padding: 0 4px; opacity: .8; }
+  .thanks__close:hover { opacity: 1; }
   .office { padding: 26px 0; border-top: 2px solid var(--graphite); }
   .office + .office { border-top-width: 1px; border-top-color: var(--line); }
   .office h3 { display: flex; align-items: center; gap: 10px; }
@@ -494,8 +501,19 @@
     <div class="wrap">
       <h2 id="contact-title">Request a quote</h2>
       <p class="lede">Send your requirements and we'll reply within two working days with pricing and availability, or call one of our offices.</p>
+      <div class="thanks" id="form-thanks" role="status" aria-live="polite" tabindex="-1" hidden>
+        <span class="thanks__icon" aria-hidden="true">&#10003;</span>
+        <div>
+          <h3>Thank you, <span id="thanks-name">we've got your request</span></h3>
+          <p>Your quote request has reached our team. We'll reply to your email within two working days with pricing and availability.</p>
+        </div>
+        <button type="button" class="thanks__close" aria-label="Close message">&times;</button>
+      </div>
       <div class="contact__grid">
-        <form id="quote-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" novalidate>
+        <form id="quote-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
+          <input type="hidden" name="access_key" value="9343d47a-e7ff-4a02-ba42-859f483998ec" />
+          <input type="hidden" name="subject" value="New quote request from kamexports.com" />
+          <input type="hidden" name="from_name" value="KAM Exports website" />
           <div class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required /></div>
           <div class="field"><label for="company">Company</label><input id="company" name="company" autocomplete="organization" required /></div>
           <div class="field"><label for="email">Work email</label><input id="email" name="email" type="email" autocomplete="email" required /></div>
@@ -522,7 +540,7 @@
           </div>
           <div class="field field--full"><label for="message">Your requirements</label><textarea id="message" name="message" placeholder="Grade, packing, destination port, delivery timing, anything else we should know" required></textarea></div>
           <label class="consent"><input type="checkbox" name="consent" required /> I agree that KAM Business Solutions may use these details to reply to my enquiry.</label>
-          <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" />
+          <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" />
           <div class="form__actions">
             <button type="submit" class="btn">Send quote request</button>
             <p class="status" id="form-status" role="status" aria-live="polite"></p>
@@ -606,9 +624,11 @@
   menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { menu.classList.remove('open'); toggle.setAttribute('aria-expanded', false); }));
   document.getElementById('year').textContent = new Date().getFullYear();
 
-  // Quote form (Formspree)
+  // Quote form (Web3Forms, leads go to antwi@kamexports.com)
   const form = document.getElementById('quote-form');
   const status = document.getElementById('form-status');
+  const thanks = document.getElementById('form-thanks');
+  thanks.querySelector('.thanks__close').addEventListener('click', () => { thanks.hidden = true; });
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     status.className = 'status';
@@ -619,15 +639,19 @@
     }
     const email = form.email.value.trim();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { status.textContent = 'Enter a valid email address so we can reply.'; status.classList.add('err'); form.email.focus(); return; }
-    if (form.action.includes('YOUR_FORM_ID')) { status.textContent = 'Preview only: the form will send once it is connected to the inbox.'; status.classList.add('err'); return; }
     const btn = form.querySelector('button[type="submit"]');
     btn.disabled = true; btn.textContent = 'Sending…';
     try {
       const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
-      if (!res.ok) throw new Error();
+      const data = await res.json();
+      if (!res.ok || !data.success) throw new Error();
+      const first = form.elements.namedItem('name').value.trim().split(' ')[0];
       form.reset();
-      status.textContent = 'Quote request sent. We will reply within two working days.';
-      status.classList.add('ok');
+      status.textContent = '';
+      document.getElementById('thanks-name').textContent = first ? first + '!' : "we've got your request";
+      thanks.hidden = false;
+      thanks.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      thanks.focus({ preventScroll: true });
     } catch {
       status.textContent = 'Your request did not send. Check your connection and try again.';
       status.classList.add('err');
